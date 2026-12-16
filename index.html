@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fffffffff</title>
+    <style>
+        @font-face {
+            font-family: 'wf95';
+            src: url('./wf95.woff2') format('woff2'),
+                 url('./W95F.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #ffffff;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'wf95', 'VT323', 'MS Sans Serif', monospace;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
+        }
+
+        /* Password Gate Overlay */
+        .gate {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Windows 98 Dialog Box */
+        .win98-window {
+            position: relative;
+            width: 100%;
+            max-width: 410px;
+            background-color: #c0c0c0;
+            color: #000000;
+            font-size: 12px;
+            border-top: 2px solid #dfdfdf;
+            border-left: 2px solid #dfdfdf;
+            border-right: 2px solid #0a0a0a;
+            border-bottom: 2px solid #0a0a0a;
+            box-shadow:
+                inset 1px 1px 0 #ffffff,
+                inset -1px -1px 0 #808080;
+            user-select: none;
+        }
+
+        .win98-window.minimized {
+            width: auto;
+            max-width: 220px;
+        }
+
+        .win98-window.minimized .gate-form {
+            display: none;
+        }
+
+        .win98-window.minimized .win98-titlebar {
+            cursor: pointer;
+        }
+
+        .win98-titlebar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 3px 2px 4px;
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: #ffffff;
+            font-size: 12px;
+            line-height: 1.25;
+        }
+
+        .win98-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .win98-controls {
+            display: flex;
+            gap: 2px;
+        }
+
+        .win98-cap-btn {
+            box-sizing: border-box;
+            flex-shrink: 0;
+            width: 16px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'wf95', 'VT323', 'MS Sans Serif', monospace;
+            font-size: 11px;
+            line-height: 1;
+            padding: 0;
+            margin: 0;
+            color: #000000;
+            background-color: #c0c0c0;
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #0a0a0a;
+            border-bottom: 1px solid #0a0a0a;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        button.win98-cap-btn {
+            cursor: pointer;
+        }
+
+        button.win98-cap-btn:active {
+            border-top: 1px solid #0a0a0a;
+            border-left: 1px solid #0a0a0a;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+            padding: 1px 0 0 1px;
+        }
+
+        .gate-form {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .win98-left-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .win98-prompt {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.3;
+            color: #000000;
+        }
+
+        .win98-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .win98-field-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gate-label {
+            width: 68px;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: #000000;
+            text-align: left;
+        }
+
+        .gate-input {
+            flex: 1;
+            min-width: 0;
+            height: 22px;
+            box-sizing: border-box;
+            font-family: 'wf95', 'VT323', 'MS Sans Serif', monospace;
+            font-size: 16px;
+            line-height: 1;
+            padding: 2px 5px;
+            border-top: 2px solid #808080;
+            border-left: 2px solid #808080;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            box-shadow: inset 1px 1px 0 #0a0a0a;
+            border-radius: 0;
+            background-color: #ffffff;
+            color: #000000;
+            text-align: left;
+            outline: none;
+            user-select: text;
+        }
+
+        .win98-right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .gate-btn {
+            width: 72px;
+            height: 23px;
+            font-family: 'wf95', 'VT323', 'MS Sans Serif', monospace;
+            font-size: 12px;
+            line-height: 1;
+            padding: 0 8px;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #0a0a0a;
+            border-bottom: 2px solid #0a0a0a;
+            box-shadow: inset -1px -1px 0 #808080;
+            border-radius: 0;
+            background-color: #c0c0c0;
+            color: #000000;
+            cursor: pointer;
+            -webkit-appearance: none;
+        }
+
+        .gate-btn:active {
+            border-top: 2px solid #0a0a0a;
+            border-left: 2px solid #0a0a0a;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            box-shadow: inset 1px 1px 0 #808080;
+            padding: 1px 7px 0 9px;
+        }
+
+        .gate-error {
+            margin: 0;
+            font-size: 12px;
+            color: #cc0000;
+            min-height: 14px;
+            text-align: left;
+        }
+
+        /* Quote Modal Overlay */
+        .quote-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background-color: rgba(0, 0, 0, 0.45);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quote-window {
+            max-width: 340px;
+        }
+
+        .quote-body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .quote-text {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #000000;
+            user-select: text;
+        }
+
+        .quote-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        /* Enable dragging only on desktop screens with fine pointers */
+        @media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+            .win98-titlebar {
+                cursor: grab;
+            }
+
+            .win98-titlebar:active {
+                cursor: grabbing;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gate-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .win98-right-col {
+                flex-direction: row;
+                justify-content: flex-end;
+                padding-top: 0;
+            }
+        }
+
+        /* Main Stage */
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bg-video {
+            width: 60%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .bg-video {
+                width: 164%;
+            }
+
+            .wf95-countdown {
+                top: 20%;
+            }
+
+            .wf95-text {
+                top: 80%;
+            }
+        }
+
+        .wf95-countdown,
+        .wf95-text {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            margin: 0;
+            padding: 8px 14px;
+            color: #000000;
+            font-family: 'wf95', 'VT323', 'MS Sans Serif', monospace;
+            font-size: 16px;
+            text-align: center;
+            white-space: nowrap;
+            pointer-events: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
+        }
+
+        .wf95-countdown {
+            top: 25%;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .wf95-text {
+            top: 75%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Screen -->
+    <div class="gate" id="gate">
+        <div class="win98-window" id="win98-dialog" role="dialog" aria-labelledby="win98-title">
+            <div class="win98-titlebar" id="win98-drag-handle">
+                <span class="win98-title" id="win98-title">Welcome</span>
+                <div class="win98-controls" aria-hidden="true">
+                    <span class="win98-cap-btn">×</span>
+                </div>
+            </div>
+
+            <form class="gate-form" id="gate-form" autocomplete="off">
+                <div class="win98-left-col">
+                    <p class="win98-prompt">Type a username and password to enter.</p>
+
+                    <div class="win98-fields">
+                        <div class="win98-field-row">
+                            <label class="gate-label" for="user-input">Username:</label>
+                            <input class="gate-input" id="user-input" type="text" value="1000rats" readonly />
+                        </div>
+
+                        <div class="win98-field-row">
+                            <label class="gate-label" for="pw-input">Password:</label>
+                            <input class="gate-input" id="pw-input" type="password" autofocus />
+                        </div>
+                    </div>
+
+                    <p class="gate-error" id="gate-error"></p>
+                </div>
+
+                <div class="win98-right-col">
+                    <button class="gate-btn" type="submit">OK</button>
+                    <button class="gate-btn" type="button" id="help-btn" aria-label="Show quote">Hint</button>
+                    <button class="gate-btn" type="button" id="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quote Popup Dialog -->
+    <div class="quote-backdrop" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-title">
+        <div class="win98-window quote-window">
+            <div class="win98-titlebar">
+                <span class="win98-title" id="quote-title">Hint</span>
+                <div class="win98-controls">
+                    <button class="win98-cap-btn" id="quote-close-x" type="button" aria-label="Close quote">×</button>
+                </div>
+            </div>
+            <div class="quote-body">
+                <p class="quote-text" id="quote-text"></p>
+                <div class="quote-actions">
+                    <button class="gate-btn" id="quote-next-btn" type="button">Next</button>
+                    <button class="gate-btn" id="quote-ok-btn" type="button">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Countdown Page -->
+    <div class="stage" id="stage">
+        <p class="wf95-countdown" id="countdown">00d 00h 00m 00s</p>
+
+        <video
+            class="bg-video"
+            id="bg-video"
+            muted
+            loop
+            playsinline
+            preload="auto">
+            <source src="4res5561.mp4" type="video/mp4; codecs=hvc1">
+            <source src="eyesfr.webm" type="video/webm">
+        </video>
+
+        <p class="wf95-text">...to infinity and beyond</p>
+    </div>
+
+    <script>
+        // 1. Set your password, quotes, and cancel destination URLs here
+        const PAGE_PASSWORD = '69Yolo420';
+        const QUOTES = [
+            'Hungry for entertainment, the monkey attempts to make sure that the walls around him are really solid.',
+            'He begins to relate to the wall by grasping the space in order to possess it as his own experience. This is desire.',
+            'If the space seems like a prison to him and he tries to fight his way out, this is hatred.',
+            'The monkey might try to ignore that he is imprisoned, playing deaf and dumb. This is stupidity',
+            'His thought patterns become irregular and unpredictable and the monkey begins to hallucinate'
+        ];
+        const CANCEL_URLS = [
+            'https://youtu.be/u38xfnbNlAY?si=AYG2qVHHblOlujjc',
+            'https://youtu.be/PMoIvBSig8o?si=hm6MkyEjihWd8Kv3',
+            'https://youtu.be/wgnjKn3y1lc?si=R-14EMEfVRZfPXYp',
+            'https://youtu.be/2ui_894tZSo?si=oAO7sDPhBDHg3eGb'
+        ];
+        let cancelIndex = 0;
+        let quoteIndex = 0;
+
+        const gateEl = document.getElementById('gate');
+        const gateForm = document.getElementById('gate-form');
+        const userInput = document.getElementById('user-input');
+        const pwInput = document.getElementById('pw-input');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const gateError = document.getElementById('gate-error');
+        const stageEl = document.getElementById('stage');
+        const videoEl = document.getElementById('bg-video');
+
+        const dialogEl = document.getElementById('win98-dialog');
+        const dragHandleEl = document.getElementById('win98-drag-handle');
+
+        const helpBtn = document.getElementById('help-btn');
+        const quoteModal = document.getElementById('quote-modal');
+        const quoteText = document.getElementById('quote-text');
+        const quoteNextBtn = document.getElementById('quote-next-btn');
+        const quoteOkBtn = document.getElementById('quote-ok-btn');
+        const quoteCloseX = document.getElementById('quote-close-x');
+
+        function renderQuote() {
+            quoteText.textContent = QUOTES[quoteIndex];
+            const isLastQuote = quoteIndex === QUOTES.length - 1;
+            quoteNextBtn.style.display = isLastQuote ? 'none' : 'inline-block';
+        }
+
+        function openQuoteModal() {
+            quoteIndex = 0;
+            renderQuote();
+            quoteModal.style.display = 'flex';
+        }
+
+        function nextQuote() {
+            if (quoteIndex < QUOTES.length - 1) {
+                quoteIndex += 1;
+                renderQuote();
+            }
+        }
+
+        function closeQuoteModal() {
+            quoteModal.style.display = 'none';
+            pwInput.focus();
+        }
+
+        helpBtn.addEventListener('click', openQuoteModal);
+        quoteNextBtn.addEventListener('click', nextQuote);
+        quoteOkBtn.addEventListener('click', closeQuoteModal);
+        quoteCloseX.addEventListener('click', closeQuoteModal);
+        quoteModal.addEventListener('click', (e) => {
+            if (e.target === quoteModal) closeQuoteModal();
+        });
+
+        dragHandleEl.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            if (dialogEl.classList.contains('minimized')) {
+                dialogEl.classList.remove('minimized');
+                pwInput.focus();
+            }
+        });
+
+        function unlockSite() {
+            gateEl.style.display = 'none';
+            stageEl.style.display = 'flex';
+            sessionStorage.setItem('site_unlocked', '1');
+            videoEl.play().catch(() => {});
+        }
+
+        if (sessionStorage.getItem('site_unlocked') === '1') {
+            unlockSite();
+        }
+
+        gateForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (pwInput.value === PAGE_PASSWORD) {
+                unlockSite();
+            } else {
+                gateError.textContent = 'Incorrect Password';
+                pwInput.value = '';
+                pwInput.focus();
+            }
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            const url = CANCEL_URLS[cancelIndex];
+            cancelIndex = (cancelIndex + 1) % CANCEL_URLS.length;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        // Desktop-only draggable dialog box
+        const desktopDragQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 769px)');
+
+        let isDragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        function canDragOnDesktop() {
+            return desktopDragQuery.matches;
+        }
+
+        function lockToFixedPosition() {
+            if (!canDragOnDesktop()) return;
+            const rect = dialogEl.getBoundingClientRect();
+            dialogEl.style.position = 'fixed';
+            dialogEl.style.left = `${rect.left}px`;
+            dialogEl.style.top = `${rect.top}px`;
+            dialogEl.style.margin = '0';
+        }
+
+        function clearDesktopPosition() {
+            isDragging = false;
+            dialogEl.style.position = '';
+            dialogEl.style.left = '';
+            dialogEl.style.top = '';
+            dialogEl.style.margin = '';
+        }
+
+        dragHandleEl.addEventListener('pointerdown', (e) => {
+            if (!canDragOnDesktop() || e.button !== 0 || e.target.closest('button')) return;
+
+            lockToFixedPosition();
+            const rect = dialogEl.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            isDragging = true;
+            dragHandleEl.setPointerCapture(e.pointerId);
+        });
+
+        dragHandleEl.addEventListener('pointermove', (e) => {
+            if (!isDragging || !canDragOnDesktop()) return;
+
+            const rect = dialogEl.getBoundingClientRect();
+            const maxX = Math.max(0, window.innerWidth - rect.width);
+            const maxY = Math.max(0, window.innerHeight - rect.height);
+
+            const nextX = Math.min(Math.max(0, e.clientX - offsetX), maxX);
+            const nextY = Math.min(Math.max(0, e.clientY - offsetY), maxY);
+
+            dialogEl.style.left = `${nextX}px`;
+            dialogEl.style.top = `${nextY}px`;
+        });
+
+        function stopDragging(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            if (e && dragHandleEl.hasPointerCapture(e.pointerId)) {
+                dragHandleEl.releasePointerCapture(e.pointerId);
+            }
+        }
+
+        dragHandleEl.addEventListener('pointerup', stopDragging);
+        dragHandleEl.addEventListener('pointercancel', stopDragging);
+
+        desktopDragQuery.addEventListener('change', (e) => {
+            if (!e.matches) {
+                clearDesktopPosition();
+            }
+        });
+
+        // 2. Countdown Timer (YYYY-MM-DDTHH:MM:SS)
+        const targetDate = new Date('2027-01-04T00:00:00').getTime();
+        const countdownEl = document.getElementById('countdown');
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                countdownEl.textContent = '00d 00h 00m 00s';
+                return;
+            }
+
+            const days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+            const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+            const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+            countdownEl.textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
